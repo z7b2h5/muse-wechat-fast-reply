@@ -47,7 +47,7 @@ systemctl is-active wechat-ilink-adapter
 ps aux | grep fetch   # 确认运行参数含 --timeout 35000
 ```
 
-无 systemd 的环境：`nohup python3 adapter.py serve >> logs/adapter-stdout.log 2>&1 &`，并自己保证崩溃自愈。
+无 systemd 的环境：先 `mkdir -p state logs`，再 `nohup python3 adapter.py serve >> logs/adapter-stdout.log 2>&1 &`，并自己保证崩溃自愈。
 
 ### 4. 配 Hook 唤醒 worker
 
