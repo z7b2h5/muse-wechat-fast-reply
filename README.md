@@ -71,6 +71,10 @@ Agent 会自己克隆、安装、配常驻和 Hook，只在扫码那一步找你
 
 `npm test`（144 个单元测试）。
 
+## 致谢
+
+本项目认可并感谢 [LINUX DO](https://linux.do) 社区。
+
 ---
 
 ## 上游 README（原文）
