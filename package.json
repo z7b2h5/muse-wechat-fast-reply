@@ -35,11 +35,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DONGH4O/wechat-ilink-bridge.git"
+    "url": "git+https://github.com/z7b2h5/muse-wechat-fast-reply.git"
   },
   "bugs": {
-    "url": "https://github.com/DONGH4O/wechat-ilink-bridge/issues"
+    "url": "https://github.com/z7b2h5/muse-wechat-fast-reply/issues"
   },
-  "homepage": "https://github.com/DONGH4O/wechat-ilink-bridge#readme",
+  "homepage": "https://github.com/z7b2h5/muse-wechat-fast-reply#readme",
   "license": "MIT"
 }
