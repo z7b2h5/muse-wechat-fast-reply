@@ -13,5 +13,5 @@ m*-*.stdout.json
 test/fixtures/raw/live-*.json
 
 # 本地部署：状态、任务、日志含凭据与聊天内容，不进仓库
-state/
-logs/
+/state/
+/logs/

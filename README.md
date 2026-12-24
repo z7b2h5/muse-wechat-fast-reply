@@ -1,4 +1,4 @@
-# muse-wechat-fast-reply
+# 微信秒回 Muse｜一句话部署，微信里直接使唤你的 Agent
 
 **痛点：Muse 没有微信入口；好不容易接上了，云端 agent 每条消息冷启动，回复几十秒起步，聊不下去。**
 
