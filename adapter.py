@@ -15,7 +15,7 @@ Python 标准库，无第三方依赖。
   adapter.py complete --message-id <id> --result-file <文件> [--failed]
                                        写执行结果，成功则状态变为 ready_to_send
 
-任务文件：state/tasks.json，格式与旧桥接 ~/workspace/wechat-bridge/state/tasks.json 兼容。
+任务文件：state/tasks.json。
 去重：state/seen.json（message_id 持久化）。
 allowlist：state/allowlist.json，第一个发送者写入，之后只接受该发送者。
 单实例：state/adapter.lock（fcntl flock，进程退出自动释放）。

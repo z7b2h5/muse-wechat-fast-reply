@@ -1,10 +1,27 @@
 # muse-wechat-fast-reply
 
-把 Muse 接入微信，并尽量做到快速回复。
+**痛点：Muse 没有微信入口；好不容易接上了，云端 agent 每条消息冷启动，回复几十秒起步，聊不下去。**
 
-云端 agent 接微信的痛点是冷启动：每条消息都要唤醒一个新 agent，回复几十秒起步。本项目用 35s 真长轮询、typing 即时反馈、连发合并和 180s 温存窗口，把排队等待压到最低——第一条还是冷启动，连续聊天时追问直接同会话接上，接近秒回。
+本项目把 Muse 接入微信私聊，并把回复速度压到架构允许的极限：
 
-基于上游项目 [DONGH4O/wechat-ilink-bridge](https://github.com/DONGH4O/wechat-ilink-bridge)（MIT，见 LICENSE；上游原 README 附于文末）。本仓库在上游 0.2.0 基础上加了本地适配层与一组速度/可靠性优化，私有维护。
+- **35s 真长轮询**：消息到即返回，不再轮询排队
+- **typing 即时反馈**：收到消息同一秒显示「正在输入」，长任务自动续期
+- **180s 温存窗口**：回复完不退出原地等追问，连续聊天只有第一条慢，后面同会话直接接上、接近秒回
+- **连发合并 + 长任务回执**：连发几条合并处理，慢活先回「收到，正在办」不干等
+
+## 一句话部署
+
+不用读文档、不用自己装。把这句话复制丢给你的 Muse（或任何 Agent）：
+
+> 帮我部署 https://github.com/z7b2h5/muse-wechat-fast-reply ，读仓库里的 AGENT-DEPLOY.md 按它做完，除了扫码登录需要我动手，其余你全包，部署完让我发微信验证。
+
+Agent 会自己克隆、安装、配常驻和 Hook，只在扫码那一步找你。就是这么简单。
+
+## 手动部署
+
+读 [AGENT-DEPLOY.md](AGENT-DEPLOY.md)，步骤对人对 Agent 都适用。
+
+基于上游项目 [DONGH4O/wechat-ilink-bridge](https://github.com/DONGH4O/wechat-ilink-bridge)（MIT，见 LICENSE；上游原 README 附于文末）。本仓库在上游 0.2.0 基础上加了本地适配层与一组速度/可靠性优化。
 
 ## 架构
 
