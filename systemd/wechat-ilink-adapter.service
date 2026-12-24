@@ -1,0 +1,22 @@
+[Unit]
+Description=WeChat ilink bridge adapter (wechat-ilink-bridge)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/muse-wechat-fast-reply
+ExecStartPre=/bin/sh -c 'rm -f /opt/muse-wechat-fast-reply/state/accounts/*.lock /opt/muse-wechat-fast-reply/state/adapter.lock'
+ExecStart=/usr/bin/python3 /opt/muse-wechat-fast-reply/adapter.py serve
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+KillMode=control-group
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

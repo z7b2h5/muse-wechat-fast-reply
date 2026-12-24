@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.wxb/
+*.log
+*.tgz
+*.stdout.json
+m*-*.stdout.json
+.workbuddy/
+你的真实测试状态目录/
+test/fixtures/raw/live-*.json
+
+# 本地部署：状态、任务、日志含凭据与聊天内容，不进仓库
+state/
+logs/
