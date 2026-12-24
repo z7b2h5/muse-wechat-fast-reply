@@ -16,9 +16,9 @@ test("package metadata marks the M15 P2 release candidate", async () => {
   assert.equal(manifest.scripts.spike, "node scripts/protocol-spike.js");
   assert.deepEqual(manifest.engines, { node: ">=18" });
   assert.match(manifest.description, /Agent-safe fetch, send, state, and media handoff/);
-  assert.match(manifest.repository.url, /github\.com\/DONGH4O\/wechat-ilink-bridge/);
-  assert.match(manifest.bugs.url, /github\.com\/DONGH4O\/wechat-ilink-bridge\/issues/);
-  assert.match(manifest.homepage, /github\.com\/DONGH4O\/wechat-ilink-bridge#readme/);
+  assert.match(manifest.repository.url, /github\.com\/z7b2h5\/muse-wechat-fast-reply/);
+  assert.match(manifest.bugs.url, /github\.com\/z7b2h5\/muse-wechat-fast-reply\/issues/);
+  assert.match(manifest.homepage, /github\.com\/z7b2h5\/muse-wechat-fast-reply#readme/);
   for (const requiredFile of ["src/", "skills/", "docs/", "README.md", "CHANGELOG.md", "LICENSE"]) {
     assert.ok(manifest.files.includes(requiredFile), `${requiredFile} must be packed`);
   }
