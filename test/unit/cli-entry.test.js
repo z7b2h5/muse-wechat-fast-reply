@@ -9,6 +9,7 @@ const execFileAsync = promisify(execFile);
 test("wxb M12 CLI entry emits JSON help", async () => {
   const cliPath = path.resolve("src", "cli", "index.js");
   const { stdout } = await execFileAsync(process.execPath, [cliPath, "help"], {
+    timeout: 30000,
     cwd: path.resolve(".")
   });
 
@@ -28,6 +29,7 @@ test("wxb M12 CLI entry emits structured errors for unknown commands", async () 
 
   await assert.rejects(
     execFileAsync(process.execPath, [cliPath, "frobnicate"], {
+    timeout: 30000,
       cwd: path.resolve(".")
     }),
     (error) => {

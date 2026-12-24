@@ -21,6 +21,7 @@ async function withTempDir(callback) {
 
 async function runCli(args, options = {}) {
   return execFileAsync(process.execPath, [path.resolve("src", "cli", "index.js"), ...args], {
+    timeout: 30000,
     cwd: path.resolve("."),
     env: {
       ...process.env,

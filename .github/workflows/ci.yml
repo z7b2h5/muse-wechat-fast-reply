@@ -14,6 +14,7 @@ jobs:
   test:
     name: ${{ matrix.os }} / Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +42,9 @@ jobs:
           npm --version
 
       - name: Run tests
+        timeout-minutes: 5
         run: npm test
 
       - name: Verify package boundary
+        timeout-minutes: 2
         run: npm pack --dry-run
