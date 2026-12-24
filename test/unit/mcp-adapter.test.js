@@ -267,17 +267,16 @@ test("listUsers derives reply-ready users without exposing context values", asyn
 });
 
 test("M14 docs and package expose the MCP adapter contract", async () => {
-  const [packageJson, readme, adapterDoc, validationReport, apiReference] = await Promise.all([
+  const [packageJson, readme, adapterDoc, apiReference] = await Promise.all([
     readFile("package.json", "utf8"),
     readFile("README.md", "utf8"),
     readFile("docs/m14-mcp-adapter.md", "utf8"),
-    readFile("docs/m14-validation-report.md", "utf8"),
     readFile("skills/wechat-bridge/references/api.md", "utf8")
   ]);
   const pkg = JSON.parse(packageJson);
 
   assert.equal(pkg.bin["wxb-mcp"], "src/mcp/index.js");
-  for (const content of [readme, adapterDoc, validationReport, apiReference]) {
+  for (const content of [readme, adapterDoc, apiReference]) {
     assert.match(content, /wxb-mcp/);
     assert.match(content, /fetchMessages/);
     assert.match(content, /sendText/);
@@ -286,5 +285,4 @@ test("M14 docs and package expose the MCP adapter contract", async () => {
     assert.match(content, /status/);
   }
   assert.match(adapterDoc, /attachments\[\]\.path/);
-  assert.match(validationReport, /NO_CONTEXT_TOKEN/);
 });

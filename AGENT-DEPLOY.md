@@ -21,7 +21,7 @@
 ```bash
 git clone https://github.com/z7b2h5/muse-wechat-fast-reply.git
 cd muse-wechat-fast-reply
-npm test   # 应 147/147 全过，不过先停下来报告，不要带病部署
+npm test   # 应 144/144 全过，不过先停下来报告，不要带病部署
 cp .env.example .env   # 按实际部署目录改 WX_STATE_DIR
 ```
 

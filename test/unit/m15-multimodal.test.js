@@ -160,21 +160,19 @@ test("M15 optional helper failures do not mutate route state", async () => {
 });
 
 test("M15 docs describe optional helper boundaries and validation", async () => {
-  const [readme, helperDoc, validationReport, apiReference, changelog] = await Promise.all([
+  const [readme, helperDoc, apiReference, changelog] = await Promise.all([
     readFile("README.md", "utf8"),
     readFile("docs/m15-multimodal-helper.md", "utf8"),
-    readFile("docs/m15-validation-report.md", "utf8"),
     readFile("skills/wechat-bridge/references/api.md", "utf8"),
     readFile("CHANGELOG.md", "utf8")
   ]);
 
-  for (const content of [readme, helperDoc, validationReport, apiReference]) {
+  for (const content of [readme, helperDoc, apiReference]) {
     assert.match(content, /analyzeMedia/);
     assert.match(content, /MULTIMODAL_HELPER_UNAVAILABLE/);
   }
 
   assert.match(helperDoc, /No optional multimodal helper is configured/);
-  assert.match(validationReport, /不需要模型 API key/);
   assert.match(apiReference, /does not modify cursor/);
   assert.match(changelog, /analyzeMedia/);
   assert.match(changelog, /M15 optional/);

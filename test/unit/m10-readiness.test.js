@@ -38,12 +38,3 @@ test("GitHub community files set token-safe contribution boundaries", async () =
   assert.match(pullRequest, /npm\.cmd run pack:dry-run/);
 });
 
-test("M10 validation report records GitHub source release gates", async () => {
-  const report = await readFile("docs/m10-validation-report.md", "utf8");
-
-  assert.match(report, /M10 GitHub 源码发布验收记录/);
-  assert.match(report, /git init -b main/);
-  assert.match(report, /DONGH4O\/wechat-ilink-bridge/);
-  assert.match(report, /Secret Audit/);
-  assert.match(report, /m\*-\*\.stdout\.json/);
-});

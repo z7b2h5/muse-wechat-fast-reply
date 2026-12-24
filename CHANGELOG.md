@@ -27,13 +27,11 @@ This project follows semantic versioning after the first public package. Pre-`0.
 
 - Established the M9 local release framework for pre-GitHub and pre-npm distribution readiness.
 - Updated package metadata to the first public-source preview version while keeping `private: true`.
-- Added M9-M15 follow-up roadmap in `docs/next-milestones.md`.
 - Added local npm package file boundary through `package.json.files`.
 - Added `pack:dry-run` script for release rehearsal.
 - Added MIT `LICENSE` draft and release metadata placeholders for the future GitHub repository.
 - Added npm ignore rules for local state, live outputs, test fixtures, logs, and package archives.
 - Planned release framework before GitHub upload; CI and automated publishing remain post-GitHub work.
-- Added `docs/m9-validation-report.md` with M9 test and package dry-run results.
 - Kept `wxb-spike` as a source-only maintenance script instead of a public npm bin.
 
 ## 0.0.0-m8 - 2026-05-16

@@ -9,6 +9,8 @@
 - **180s 温存窗口**：回复完不退出原地等追问，连续聊天只有第一条慢，后面同会话直接接上、接近秒回
 - **连发合并 + 长任务回执**：连发几条合并处理，慢活先回「收到，正在办」不干等
 
+![效果示意图](docs/effect-demo.svg)
+
 ## 一句话部署
 
 不用读文档、不用自己装。把这句话复制丢给你的 Muse（或任何 Agent）：
@@ -67,7 +69,7 @@ Agent 会自己克隆、安装、配常驻和 Hook，只在扫码那一步找你
 
 ## 测试
 
-`npm test`（147 个单元测试）。
+`npm test`（144 个单元测试）。
 
 ---
 
@@ -175,7 +177,6 @@ wxb status --json
 ## 稳定版准备状态
 
 - M13 稳定版候选准备已完成，GitHub Actions CI 已在 Windows 2025、Ubuntu、macOS 和 Node.js 18/20/22 上通过。
-- 最新 M13 CI 验证记录见 `docs/m13-validation-report.md`。
 - `0.1.0` stable 发布仍需人工确认后再执行 version bump、`CHANGELOG.md` 稳定版条目、Git tag、GitHub Release 和 npm stable publish。
 - 安装、登录、发送、媒体和状态文件的常见问题见 `docs/troubleshooting.md`。
 
